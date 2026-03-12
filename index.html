@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mystery-blur {
+            filter: blur(8px);
+            transition: filter 0.5s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .teaser-container {
+            position: relative;
+            margin-bottom: 20px; 
+            overflow: hidden;
+            cursor: help;
+        }
+
+        .teaser-container:hover .mystery-blur {
+            filter: blur(2px);
+        }
+
+        .caption {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        /* Style for the Slideshow Label */
+        .slideshow-label {
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="photo.html">Photo</a>
+        <a href="design.html">Design</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <h1>Home Portfolio</h1>
+    <h2 class="tagline">Welcome to my humble abode</h2>
+
+    <div class="home-main-section">
+        <div class="left-slideshow">
+            <div class="slideshow-container christmas-border" style="position: relative; width: 100%; height: 100%; overflow: hidden;">
+                <img src="main5.png" class="slide active" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 1.5s ease-in-out;">
+                <img src="main1.png" class="slide" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out;">
+                <img src="main2.png" class="slide" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out;">
+                <img src="main3.png" class="slide" style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease-in-out;">
+            </div>
+            <div class="slideshow-label">Slideshow Presentation</div>
+        </div>
+        
+        <div class="right-column">
+            <div class="teaser-container christmas-border">
+                <div class="caption">Coming Up</div>
+                <img src="main1.png" class="mystery-blur" alt="Slot 1">
+            </div>
+            <div class="teaser-container christmas-border">
+                <div class="caption">Coming Up</div>
+                <img src="main2.png" class="mystery-blur" alt="Slot 2">
+            </div>
+            <div class="teaser-container christmas-border">
+                <div class="caption">Coming Up</div>
+                <img src="main3.png" class="mystery-blur" alt="Slot 3">
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 250px;"></div>
+
+    <div class="css-snowman">
+        <div class="s-hat"></div>
+        <div class="s-head">
+            <div class="s-eye l"></div>
+            <div class="s-eye r"></div>
+            <div class="s-nose"></div>
+        </div>
+        <div class="s-scarf"></div> 
+        <div class="s-body-mid"></div>
+        <div class="s-body-base"></div>
+    </div>
+    
+    <div class="snow-floor">
+        <div class="village-scene">
+            <div class="tree t-bg-1"></div>
+            <div class="building house-1 back"><div class="roof"></div><div class="window"></div></div>
+            <div class="building tower"><div class="chimney"><div class="smoke s1"></div><div class="smoke s2"></div></div><div class="roof"></div><div class="window"></div></div>
+            <div class="tree t-mid-1"></div>
+            <div class="building house-2 front"><div class="roof"></div><div class="window"></div></div>
+            <div class="tree t-front-1"></div>
+            <div class="building house-1 front-right"><div class="roof"></div><div class="window"></div></div>
+        </div>
+    </div>
+
+    <script>
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            const size = Math.random() * 5 + 2 + 'px';
+            const left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 4 + 3 + 's';
+            snow.style.width = size;
+            snow.style.height = size;
+            snow.style.left = left;
+            snow.style.animation = `fall ${duration} linear forwards`;
+            document.body.appendChild(snow);
+            setTimeout(() => { snow.remove(); }, 7000);
+        }
+        setInterval(createSnowflake, 150);
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function nextSlide() {
+            slides[currentSlide].style.opacity = 0; 
+            currentSlide = (currentSlide + 1) % slides.length; 
+            slides[currentSlide].style.opacity = 1; 
+        }
+        setInterval(nextSlide, 5000); 
+    </script>
+</body>
+</html>

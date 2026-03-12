@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="photo.html">Photo</a>
+        <a href="design.html">Design</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <h1>Contact Me</h1>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 40px; max-width: 1000px; margin: 0 auto; padding: 20px;">
+        
+        <div style="flex: 1; max-width: 400px;">
+            <img src="photo7ht2.png" class="christmas-border" alt="Austin Vo">
+        </div>
+
+        <div style="flex: 1; max-width: 450px;">
+            <div class="info-box christmas-border">
+                <p class="name-text">AUSTIN VO</p>
+                <p>27avo@ggusd.net</p>
+                <p>714-251-7460</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 200px;"></div>
+    <div class="snow-floor"></div>
+
+    <script>
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            const size = Math.random() * 5 + 2 + 'px';
+            const left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 4 + 3 + 's';
+            snow.style.width = size;
+            snow.style.height = size;
+            snow.style.left = left;
+            snow.style.animation = `fall ${duration} linear forwards`;
+            document.body.appendChild(snow);
+            setTimeout(() => { snow.remove(); }, 7000);
+        }
+        setInterval(createSnowflake, 150);
+    </script>
+</body>
+</html>
+
+<div class="css-snowman">
+        <div class="s-hat"></div>
+        <div class="s-head">
+            <div class="s-eye l"></div>
+            <div class="s-eye r"></div>
+            <div class="s-nose"></div>
+        </div>
+        <div class="s-scarf"></div> 
+        
+        <div class="s-body-mid"></div>
+        <div class="s-body-base"></div>
+    </div>
+    
+ <div class="snow-floor">
+    <div class="village-scene">
+        <div class="tree t-bg-1"></div>
+        <div class="building house-1 back"><div class="roof"></div><div class="window"></div></div>
+        
+        <div class="building tower"><div class="chimney"><div class="smoke s1"></div><div class="smoke s2"></div></div><div class="roof"></div><div class="window"></div></div>
+        <div class="tree t-mid-1"></div>
+        
+        <div class="building house-2 front"><div class="roof"></div><div class="window"></div></div>
+        <div class="tree t-front-1"></div>
+        <div class="building house-1 front-right"><div class="roof"></div><div class="window"></div></div>
+    </div>
+</div>
